@@ -82,9 +82,20 @@ def region_growing(image, seed, tolerance=12, connectivity=4):
 
 def kmeans_segmentation(image, clusters=3, max_iter=30):
     """Cluster grayscale or BGR pixels and return labels and segmented image."""
+    if (
+        isinstance(clusters, bool)
+        or not isinstance(clusters, (int, np.integer))
+        or clusters < 2
+    ):
+        raise ValueError("clusters must be an integer of at least 2.")
+    if (
+        isinstance(max_iter, bool)
+        or not isinstance(max_iter, (int, np.integer))
+        or max_iter < 1
+    ):
+        raise ValueError("max_iter must be a positive integer.")
+
     array = to_uint8(image)
-    if clusters < 2:
-        raise ValueError("clusters must be at least 2.")
     original_shape = array.shape
     channels = 1 if array.ndim == 2 else array.shape[2]
     pixels = array.reshape(-1, channels).astype(np.float32)
